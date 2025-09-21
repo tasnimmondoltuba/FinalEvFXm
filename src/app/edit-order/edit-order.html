@@ -1,0 +1,78 @@
+<div class="">
+  <div class="">
+    <h4 class="">Edit Order</h4>
+
+    <form *ngIf="order" (ngSubmit)="updateOrder()">
+
+      <!-- Order Info -->
+      <div class="">
+        <div class="">
+          <label style="display:block; font-weight:bold; margin-bottom:2px;" class="">Order Name</label>
+          <input  style="width:250px; padding:10px; border:2px solid #4CAF50; 
+              border-radius:8px; outline:none;
+              background:linear-gradient(90deg, #ffecd2, #fcb69f);
+              font-size:14px;"  type="text" class="" [(ngModel)]="order.orderName" name="orderName" required>
+        </div>
+        <div class="">
+          <label style="display:block; font-weight:bold; margin-bottom:2px;" class="">Order Date</label>
+          <input  style="width:250px; padding:10px; border:2px solid #4CAF50; 
+              border-radius:8px; outline:none;
+              background:linear-gradient(90deg, #ffecd2, #fcb69f);
+              font-size:14px;" type="date" class="" [(ngModel)]="order.orderDate" name="orderDate" required>
+        </div>
+      </div>
+
+      <div style="margin-top:20px;">
+      <div style="display:inline-flex; align-items:center; gap:10px; 
+              padding:8px 12px; border:2px solid #4CAF50; 
+              border-radius:8px; background:linear-gradient(90deg, #ffecd2, #fcb69f);" class="">
+        <input type="checkbox" class="" [(ngModel)]="order.isShipped" name="isShipped" id="shippedCheckEdit">
+        <label class="" for="shippedCheckEdit">Shipped</label>
+      </div>
+      </div>
+
+      <!-- Products Section -->
+      <h5 class="mt-5">Products</h5>
+
+      <div *ngFor="let p of order.products; let i = index" class="">
+        <div class="">
+          <div class="">
+            <label style="display:block; font-weight:bold; margin-bottom:2px;" class="">Product Name</label>
+            <input  style="width:250px; padding:10px; border:2px solid #4CAF50; 
+              border-radius:8px; outline:none;
+              background:linear-gradient(90deg, #ffecd2, #fcb69f);
+              font-size:14px;" type="text" class="" [(ngModel)]="p.productName" name="productName{{i}}" placeholder="Enter product name" required>
+          </div>
+          <div class="">
+            <label style="display:block; font-weight:bold; margin-bottom:2px; margin-top:10px;" class="">Quantity</label>
+            <input  style="width:250px; padding:10px; border:2px solid #4CAF50; 
+              border-radius:8px; outline:none;
+              background:linear-gradient(90deg, #ffecd2, #fcb69f);
+              font-size:14px;" type="number" class="" [(ngModel)]="p.quantity" name="quantity{{i}}" placeholder="0" required>
+          </div>
+          <div class="">
+            <label style="display:block; font-weight:bold; margin-bottom:2px; margin-top:10px;" class="">Unit Price</label>
+            <input  style="width:250px; padding:10px; border:2px solid #4CAF50; 
+              border-radius:8px; outline:none;
+              background:linear-gradient(90deg, #ffecd2, #fcb69f);
+              font-size:14px;" type="number" class="" [(ngModel)]="p.unitPrice" name="unitPrice{{i}}" placeholder="0" required>
+          </div>
+        </div>
+      </div>
+
+      <div class="" style="margin-top: 20px;">
+        <button style="padding:10px 20px; font-weight:bold; border:2px solid #28a745; 
+                   background-color:transparent; color:#28a745; border-radius:6px; 
+                   cursor:pointer; transition:0.3s;" type="button" class="" (click)="addProduct()">
+          <i></i> Add Another Product
+        </button>
+        <button  style="padding:10px 20px; font-weight:bold; border:none; 
+                   background-color:#17a2b8; color:white; border-radius:6px; 
+                   cursor:pointer; transition:0.3s; margin-left: 10px;" type="submit" class="">
+          <i></i> Update Order
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>

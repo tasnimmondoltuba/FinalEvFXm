@@ -1,0 +1,69 @@
+
+  <div style="text-align:center;">
+<a  style="display:inline-block; text-align:center; font-weight:bold; text-decoration:none;
+          padding:10px 20px; background-color:#007BFF; color:white; border-radius:6px;"class=""
+           [routerLink]="['/Order/AddOrder']">Add New Order</a>
+</div>
+<div class="" style="text-align:center;">
+  @for (order of OrderList; track order.id){
+    <div class="">
+      <div class="">
+        <div class="mb-4">
+          <h5 class="fw-bold mt-5">{{ order.orderName }}</h5>
+          <small class="">
+            Date: {{ order.orderDate | date:'yyyy-MM-dd' }}
+          </small>
+          <br>
+          <small class="">Shipped: {{ order.isShipped ? 'Yes' : 'No' }}</small>
+        </div>
+
+        <!-- Angular-friendly Bootstrap collapse button -->
+        <div class="mb-5">
+            <button  style="padding:10px 20px; font-weight:bold; border:2px solid #28a745; 
+                   background-color:transparent; color:#28a745; border-radius:6px; 
+                   cursor:pointer; transition:0.3s; margin-right: 10px;" class="" type="button" 
+                    data-bs-toggle="collapse" 
+                    [attr.data-bs-target]="'#collapse' + order.id"
+                    [attr.aria-expanded]="'false'"
+                    [attr.aria-controls]="'collapse' + order.id">
+            View Details
+            </button>
+            <button style="padding:10px 20px; font-weight:bold; border:2px solid #f8ed4a; 
+                   background-color:transparent; color:#f8e511; border-radius:6px; 
+                   cursor:pointer; transition:0.3s; margin-right: 10px;" class="" type="button" [routerLink]="['/Order/edit-order', order.id]">Edit</button>
+            <button  style="padding:10px 20px; font-weight:bold; border:2px solid #a3071a; 
+                   background-color:transparent; color:#c50505; border-radius:6px; 
+                   cursor:pointer; transition:0.3s; margin-right: 10px;" class="" type="button" (click)="deleteOrder(order.id)">Delete</button>
+        </div>
+      </div>
+
+      <div [attr.id]="'collapse' + order.id" class="">
+        <div class="" >
+          <h6>Products</h6>
+          <div class="" style="display: flex; justify-content: center; margin-top: 20px;">
+            <table class="" style="border-collapse: collapse; text-align: center;">
+              <thead class="">
+                <tr>
+                  <th style="margin-right: 20px; border: 2px solid black;padding: 4px;">ID</th>
+                  <th style="margin-right: 5px; border: 2px solid black;padding: 4px;" >Product Name</th>
+                  <th style="margin-right: 5px; border: 2px solid black; padding: 4px;">Quantity</th>
+                  <th style="margin-right: 5px; border: 2px solid black;padding: 4px;">Unit Price</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for(p of order.products; track p.id){
+                  <tr>
+                    <td style="margin-right: 5px; border: 2px solid black; padding: 4px;">{{ p.id }}</td>
+                    <td style="margin-right: 5px; border: 2px solid black; padding: 4px;">{{ p.productName }}</td>
+                    <td style="margin-right: 5px; border: 2px solid black; padding: 4px;">{{ p.quantity }}</td>
+                    <td style="margin-right: 5px; border: 2px solid black; padding: 4px;">{{ p.unitPrice }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</div>
